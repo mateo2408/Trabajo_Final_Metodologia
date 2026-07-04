@@ -1,0 +1,59 @@
+<div class="app-wrapper">
+  <!-- NAVBAR -->
+  @if (currentUser) {
+    <header class="navbar glass-panel">
+      <div class="nav-brand">
+        <div class="brand-logo">TI</div>
+        <div class="brand-text">
+          <h2>Service Desk</h2>
+          <span>Kanban Board PRO</span>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS FOR STAFF (Simulating both collaborator & team views) -->
+      @if (isStaff()) {
+        <nav class="nav-tabs">
+          <button 
+            class="tab-link" 
+            [class.active]="activeView === 'kanban'" 
+            (click)="changeView('kanban')">
+            Tablero Kanban
+          </button>
+          <button 
+            class="tab-link" 
+            [class.active]="activeView === 'collaborator'" 
+            (click)="changeView('collaborator')">
+            Portal Colaborador (Vista Previa)
+          </button>
+        </nav>
+      }
+
+      <div class="nav-profile">
+        <div class="profile-details">
+          <span class="user-fullname">{{ currentUser.fullName }}</span>
+          <span class="user-role-lbl">{{ currentUser.role }}</span>
+        </div>
+        <div class="profile-avatar" [style.background-color]="currentUser.avatarColor">
+          {{ getInitials(currentUser.fullName) }}
+        </div>
+        <button class="btn-logout" (click)="logout()" title="Cerrar Sesión">
+          <span class="logout-icon">&#10095;</span>
+        </button>
+      </div>
+    </header>
+  }
+
+  <!-- MAIN AREA -->
+  <main class="main-content-area">
+    @if (!currentUser) {
+      <app-login></app-login>
+    } @else {
+      @if (activeView === 'collaborator') {
+        <app-collaborator-dashboard></app-collaborator-dashboard>
+      }
+      @if (activeView === 'kanban') {
+        <app-kanban-board></app-kanban-board>
+      }
+    }
+  </main>
+</div>
